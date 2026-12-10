@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 《별이 적지 못한 길 (THE UNWRITTEN)》 — Zero-Dependency Local HTTP Server
+// 《별이 적지 못한 길》 — 읽기 화면용 로컬 서버 (외부 패키지 없음)
 // Usage: node scripts/serve_novel.mjs [--port 8120] [--host 0.0.0.0]
 
 import http from 'node:http';
