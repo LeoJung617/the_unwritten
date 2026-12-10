@@ -3,170 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d0c14">
-  <title>별이 적지 못한 길 (THE UNWRITTEN) — 인터랙티브 멀티버스 소설</title>
+  <title>별이 적지 못한 길</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="starlight" data-font="md">
-  <!-- Top Sticky Literary Bar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="brand-mark">
-        <span class="brand-ko">별이 적지 못한 길</span>
-        <span class="brand-en">THE UNWRITTEN</span>
-      </div>
-      <button id="btn-map" class="btn-map" title="전체 멀티버스 별자리 분기 지도 열기">
-        <span class="star-dot">✦</span>
-        <span>분기 지도</span>
-        <span id="discover-badge" class="badge-mini">1 / 24</span>
-      </button>
-      <div class="loc-crumb" id="loc-crumb">
-        <span class="crumb-act" id="crumb-act">제1부</span>
-        <span class="crumb-sep">›</span>
-        <span class="crumb-branch" id="crumb-branch">눈보라 속의 성문</span>
-      </div>
-    </div>
-
-    <div class="topbar-right">
-      <button id="btn-endings" class="tool-btn" title="수집한 4종 결말 도감">✦ 결말 <span id="ending-count">0/4</span></button>
-      <button id="btn-theme" class="tool-btn" title="독서 테마 전환 (별빛 / 종이책 / 심야)">◐</button>
-      <button id="btn-font" class="tool-btn" title="글자 크기 조절">가</button>
-      <button id="btn-reset" class="tool-btn" title="현재 회차 처음부터 다시 읽기">↺</button>
+<body data-theme="paper" data-font="md">
+  <header class="bar">
+    <button id="btn-toc" class="bar-btn" aria-label="목차" aria-expanded="false">목차</button>
+    <a class="book-title" href="#">별이 적지 못한 길</a>
+    <div class="bar-right">
+      <button id="btn-font" class="bar-btn" aria-label="글자 크기">가</button>
+      <button id="btn-theme" class="bar-btn" aria-label="밝기 전환">밤</button>
     </div>
   </header>
 
-  <!-- Main Workspace: Desktop Live Branch Position Sidebar + Pure Literary Reader -->
-  <div class="layout">
-    <aside class="branch-rail" id="branch-rail" aria-label="현재 세계선 위치">
-      <div class="rail-header">
-        <span class="rail-title">✦ 현재 세계선 위치</span>
-        <button id="btn-open-full-map" class="link-btn">전체 지도 ↗</button>
-      </div>
+  <nav id="toc" class="toc" aria-label="목차" hidden></nav>
 
-      <div class="branch-status-card">
-        <div class="bs-act" id="bs-act">제1부 · 별늑대의 겨울</div>
-        <div class="bs-node" id="bs-node">눈보라 속의 성문</div>
-        <div class="bs-tag" id="bs-tag">분기: 공통 서막</div>
-        <div class="bs-hint" id="bs-hint"></div>
-      </div>
+  <main class="page">
+    <article id="chapter" class="chapter" aria-live="polite"></article>
+    <footer class="pager">
+      <button id="btn-prev" class="pager-btn">← 이전 장</button>
+      <button id="btn-next" class="pager-btn">다음 장 →</button>
+    </footer>
+  </main>
 
-      <div class="mini-map-wrap">
-        <div class="mini-map-label">
-          <span>현재 부 분기 구조</span>
-          <span class="mini-legend"><i class="lg-cur"></i>현재 <i class="lg-walked"></i>경로 <i class="lg-unseen"></i>미개척</span>
-        </div>
-        <div id="mini-map-svg" class="mini-map-svg"></div>
-      </div>
-
-      <div class="seals-section">
-        <div class="seals-title">내가 선택한 세계의 흔적</div>
-        <div id="seals-list" class="seals-list">
-          <div class="seal-empty">아직 세상이 정한 길 밖의 흔적이 없습니다.</div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Pure Literary Novel Reading Canvas (Zero Game Avatars!) -->
-    <main class="reader-shell" id="reader-shell">
-      <div class="mobile-branch-bar">
-        <div class="mbb-left">
-          <span class="mbb-dot"></span>
-          <span id="mbb-text">공통 서막</span>
-        </div>
-        <button id="btn-mobile-map" class="mbb-btn">분기 지도 ✦</button>
-      </div>
-
-      <article class="chapter-card" id="chapter-card">
-        <header class="scene-head">
-          <div class="scene-meta">
-            <span id="scene-act-pill" class="act-pill">제1부</span>
-            <span id="scene-branch-pill" class="branch-pill">공통 서막</span>
-            <span id="scene-place" class="place-txt">아르덴 · 하스필드</span>
-          </div>
-          <h1 id="scene-title" class="scene-title">눈보라 속의 성문</h1>
-          <div class="gold-rule"><span>✦</span></div>
-        </header>
-
-        <section id="scene-body" class="scene-body"></section>
-
-        <section id="choice-zone" class="choice-zone">
-          <div class="choice-header">
-            <span class="fork-line"></span>
-            <span id="choice-prompt">다음 장으로</span>
-            <span class="fork-line"></span>
-          </div>
-          <div id="choices-list" class="choices-list"></div>
-        </section>
-
-        <footer class="scene-foot">
-          <button id="btn-prev" class="foot-btn" disabled>← 직전 장면으로 되돌아가기</button>
-          <button id="btn-foot-map" class="foot-btn gold">✦ 분기 지도에서 다른 세계선 탐색</button>
-        </footer>
-      </article>
-    </main>
-  </div>
-
-  <!-- Full-Screen Interactive Multiverse Constellation Map Modal -->
-  <div id="map-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="별의 분기 지도">
-    <div class="modal-backdrop" id="map-backdrop"></div>
-    <div class="modal-box map-modal-box">
-      <div class="modal-head">
-        <div>
-          <h2>✦ 별의 분기 지도 · THE UNWRITTEN ATLAS</h2>
-          <p class="modal-sub">금빛 실선은 현재 회차의 길, 은빛 선은 다른 회차에서 개척한 평행세계, 흐릿한 점선은 아직 가보지 않은 세계선입니다. <strong>방문한 노드를 클릭하면 그 시점의 상태 그대로 즉시 타임점프</strong>할 수 있습니다.</p>
-        </div>
-        <button id="btn-close-map" class="close-btn">✕ 닫기</button>
-      </div>
-
-      <div class="map-filters">
-        <button class="tab-btn active" data-act-filter="all">전체 1~5부</button>
-        <button class="tab-btn" data-act-filter="1">1부 · 별늑대(14세)</button>
-        <button class="tab-btn" data-act-filter="2">2부 · 균열(19세)</button>
-        <button class="tab-btn" data-act-filter="3">3부 · 항해</button>
-        <button class="tab-btn" data-act-filter="4">4부 · 파국과 재기</button>
-        <button class="tab-btn" data-act-filter="5">5부 · 결전과 결말</button>
-        <div class="map-legend-inline">
-          <span><i class="lg-cur"></i>현재 위치</span>
-          <span><i class="lg-walked"></i>현재 세계선</span>
-          <span><i class="lg-alt"></i>개척한 타 분기</span>
-          <span><i class="lg-unseen"></i>미개척 분기</span>
-        </div>
-      </div>
-
-      <div id="full-map-container" class="full-map-container"></div>
-
-      <div class="map-inspector">
-        <div class="mi-info">
-          <div class="mi-title" id="mi-title">노드를 클릭해 상세 정보 확인 또는 타임점프</div>
-          <div class="mi-desc" id="mi-desc">지나온 분기점을 클릭하면 그 순간의 선택과 세계 상태 그대로 돌아가 다른 길을 읽을 수 있습니다.</div>
-        </div>
-        <button id="btn-timejump" class="btn-timejump hidden">✦ 이 분기점으로 타임점프</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4 Equal Endings Compendium Modal -->
-  <div id="endings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="4종 결말 도감">
-    <div class="modal-backdrop" id="endings-backdrop"></div>
-    <div class="modal-box endings-modal-box">
-      <div class="modal-head">
-        <div>
-          <h2>✦ 네 갈래의 동등한 결말</h2>
-          <p class="modal-sub">「별이 적지 못한 길」에는 정답인 결말도, 틀린 결말도 없습니다. 네 개의 길 모두 라센이 감당하기로 선택한 세계의 답입니다.</p>
-        </div>
-        <button id="btn-close-endings" class="close-btn">✕ 닫기</button>
-      </div>
-      <div id="endings-grid" class="endings-grid"></div>
-    </div>
-  </div>
-
-  <!-- Pure Literary Story Modules (Zero-CORS file:// compatible!) -->
-  <script>window.PM_STORY = { nodes: {}, endings: {} };</script>
-  <script src="story/part1.js"></script>
-  <script src="story/part2.js"></script>
-  <script src="story/part3.js"></script>
-  <script src="story/part4.js"></script>
-  <script src="story/part5.js"></script>
-  <script src="engine.js"></script>
+  <script src="reader.js"></script>
 </body>
 </html>
