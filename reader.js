@@ -8,8 +8,8 @@
   const $ = (id) => document.getElementById(id);
 
   const prefs = Object.assign({ theme: 'paper', font: 'md', chapter: 0 },
-    JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
-  const savePrefs = () => localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    (() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (e) { return {}; } })());
+  const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* 저장 불가 환경 */ } };
 
   let chapters = []; // { no, title, file, part }
   let current = -1;
